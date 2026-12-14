@@ -3,154 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>视频跟练</title>
+<title>英语学习 · 视频跟练</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e9ebf1);--mut:light-dark(#5b6272,#9aa2b4);--line:light-dark(#e3e6ed,#272c38);--soft:light-dark(#f3f5f9,#171b24);--red:light-dark(#c1121f,#ff6670);--blue:light-dark(#0b4f8a,#79b6f0)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#0e1116);--card:light-dark(#fff,#161b23);--ink:light-dark(#1b2230,#e8ebf2);--mut:light-dark(#667085,#98a2b3);--line:light-dark(#e7e3da,#262d39);--soft:light-dark(#f1eee7,#1d232d);--red:light-dark(#e2553f,#ff8a73);--blue:light-dark(#0f6e6a,#5fd0c4);--shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.06)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif}
-.en,h1,h2,.serif{font-family:Literata,Georgia,serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.en,.serif{font-family:Literata,Georgia,serif}
 a{color:var(--blue)}
 button,select{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-header{border-bottom:1px solid var(--line)}
-.top{max-width:1240px;margin:auto;padding:12px 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.top b{font:700 20px/1.2 Literata,serif}.top span{color:var(--mut);font-size:13px}.top a{margin-left:auto;font-size:14px}
-main{max-width:1240px;margin:auto;padding:16px 16px 80px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px}
-.player{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{max-width:1240px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top .logo{width:34px;height:34px;border-radius:10px;background:#0f6e6a;color:#fff;display:grid;place-items:center;font:700 18px/1 Literata,serif}
+.top b{font-size:20px}.top span{color:var(--mut);font-size:13px}.top a.back{margin-left:auto}
+main{max-width:1240px;margin:auto;padding:20px 20px 90px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.player{aspect-ratio:16/9;background:#000;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
 .player iframe,.player>div{width:100%;height:100%;display:block}
-h1{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:16px 0 4px}
-.meta{color:var(--mut);font-size:14px;margin:0 0 6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:500;text-decoration:none;color:var(--ink)}
-.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+h1{font-size:clamp(20px,2.6vw,26px);line-height:1.3;margin:18px 0 4px;font-family:Literata,serif}
+h2{font-size:18px;margin:0 0 6px}
+.meta{color:var(--mut);font-size:14px;margin:0 0 4px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:18px 20px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500;text-decoration:none;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
-.btn.sm{min-height:36px;padding:4px 10px;font-size:14px}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:14px;border-radius:10px}
 .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn[disabled]{opacity:.5;cursor:default}
+.btn[disabled]{opacity:.45;cursor:default}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .bar label{color:var(--mut);font-size:14px}
-select{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 8px}
-.panel{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
-.panel h2{font-size:18px;margin:0 0 6px}
+select{min-height:40px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 10px}
 .note{font-size:13px;color:var(--mut)}
-.seg{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.seg.on{background:var(--soft);margin:0 -16px;padding:12px 16px;border-radius:8px}
-.seg .t{font:600 15px Literata,serif}
-.seg .done{color:var(--blue);font-size:13px}
+.now{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.now strong{font:700 28px/1 Literata,serif}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+.big .btn{min-height:52px}
+.state{min-height:28px;font-size:15px}
+.result{display:flex;gap:16px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--soft);margin-top:8px}
+.result:empty{display:none}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--c,var(--blue)) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring b{width:50px;height:50px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:700 18px Literata,serif}
+.heard{font:16px/1.45 Literata,serif}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dots button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600}
+.dots button.on{outline:2px solid var(--ink);outline-offset:1px}
+.dots button.g{background:color-mix(in srgb,var(--blue) 80%,var(--card));color:#fff;border-color:transparent}
+.dots button.m{background:color-mix(in srgb,#e9a23b 70%,var(--card));color:#fff;border-color:transparent}
+.dots button.b{background:color-mix(in srgb,var(--red) 75%,var(--card));color:#fff;border-color:transparent}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--blue)}
+.seg{padding:12px 0;border-top:1px solid var(--line)}
+.seg:first-of-type{border-top:0}
+.seg.on .segbtn{background:var(--blue);border-color:var(--blue);color:#fff}
+.segbtn{font:600 14px Literata,serif}
+.seg .lab{margin:6px 0 2px}
+.avg{font-size:12px;color:var(--blue);margin-left:6px}
 .kp{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.kp button{border:0;background:var(--soft);border-radius:6px;padding:4px 10px;min-height:34px;font:15px Literata,serif;text-align:left}
-.seg.on .kp button{background:var(--bg)}
+.kp button{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:3px 10px;min-height:32px;font:14px Literata,serif;text-align:left}
 .list{list-style:none;padding:0;margin:0}
-.list a{display:block;text-decoration:none;color:var(--ink);padding:12px 0;border-bottom:1px solid var(--line)}
-.list a.on{color:var(--red)}
-.list b{display:block;font:600 15px/1.35 Literata,serif}
+.list a{display:block;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:12px}
+.list a:hover{background:var(--soft)}
+.list a.on{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.list b{display:block;font:600 14px/1.35 Literata,serif}
 .list small{color:var(--mut)}
-.ab{font:600 15px Literata,serif;color:var(--red)}
 audio{width:100%;height:40px;margin-top:8px}
-.recdot{width:10px;height:10px;border-radius:50%;background:var(--red);display:inline-block;animation:p 1s infinite}
+.recdot{width:10px;height:10px;border-radius:50%;background:var(--red);display:inline-block;animation:p 1s infinite;margin-right:4px}
 @keyframes p{50%{opacity:.2}}
-.steps{margin:6px 0;padding-left:20px;font-size:14px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.warn{background:color-mix(in srgb,var(--red) 8%,var(--card));border-radius:12px;padding:10px 14px;font-size:14px;color:var(--mut);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header><div class="top"><b>视频跟练</b><span>逐段循环 · 调速 · 自动停顿跟读 · 录音对比</span><a href="https://claude.ai/artifact/KFnQfwatMhF34jhk9edE5T">回到主站</a></div></header>
+<header><div class="top"><span class="logo" aria-hidden="true">E</span><b>英语学习</b><span>视频跟练 · 一句一句跟读打分</span><a class="back btn sm" href="https://claude.ai/artifact/KFnQfwatMhF34jhk9edE5T">回到英语学习</a></div></header>
 <main>
 <div>
   <div class="player"><div id="yt"></div></div>
-  <h1 id="title"></h1><p class="meta" id="meta"></p><p id="why" style="margin:0"></p>
-  <div class="panel">
-    <h2>播放控制</h2>
-    <div class="bar">
-      <button class="btn pri" id="pp">播放 / 暂停</button>
-      <button class="btn" id="back">后退 5 秒</button>
-      <label for="rate">速度</label><select id="rate"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="0.9">0.9x</option><option value="1" selected>1x</option></select>
-      <button class="btn" id="loop" aria-pressed="true">循环当前片段</button>
+  <h1 id="title"></h1><p class="meta" id="meta"></p>
+
+  <section class="card" aria-labelledby="h-sent">
+    <div class="now"><h2 id="h-sent" style="margin:0">逐句跟读</h2><strong id="pos">–</strong><span class="note" id="span"></span></div>
+    <div class="big">
+      <button class="btn" id="prev">◀ 上一句</button>
+      <button class="btn pri" id="hear">听这句</button>
+      <button class="btn red" id="say">跟读打分</button>
+      <button class="btn" id="next">下一句 ▶</button>
     </div>
     <div class="bar">
-      <label for="gap">自动停顿跟读</label><select id="gap"><option value="0">关闭</option><option value="4">每 4 秒停一下</option><option value="6">每 6 秒停一下</option><option value="9">每 9 秒停一下</option></select>
-      <span class="note">停顿时间和刚播的一样长，留给你跟着说一遍。</span>
+      <label class="toggle"><input type="checkbox" id="auto"> 自动连续：播一句 → 你跟读 → 打分 → 下一句</label>
+      <label for="rate" style="margin-left:auto">速度</label><select id="rate"><option value="0.75">0.75x</option><option value="0.9">0.9x</option><option value="1" selected>1x</option></select>
     </div>
-    <div class="bar">
-      <button class="btn sm" id="setA">从这里开始 (A)</button><button class="btn sm" id="setB">到这里结束 (B)</button>
-      <span class="ab" id="abtxt"></span>
-    </div>
-  </div>
-  <div class="panel">
-    <h2>录音对比</h2>
-    <p class="note" style="margin:0">播放片段时点“开始录音”，跟着视频说；说完点“停止”。再点“原声 + 我的”，先听原声，再听你自己。录音只保存在这个页面，刷新后消失。</p>
-    <div class="bar"><button class="btn red" id="rec">开始录音</button><button class="btn" id="cmp" disabled>原声 + 我的</button><span id="recst" class="note"></span></div>
+    <div class="state note" id="state">先点“听这句”，听完点“跟读打分”说一遍。视频字幕可以点播放器右下角的 CC 打开。</div>
+    <div class="result" id="result"></div>
     <audio id="mine" controls hidden></audio>
-  </div>
-  <div class="panel">
-    <h2>片段</h2>
-    <ol class="steps"><li>先盲听，抓大意</li><li>打开 YouTube 字幕（播放器右下 CC）</li><li>0.75x + 自动停顿，一句一句跟</li><li>1x 影子跟读，慢半拍跟着说</li><li>录音对比，再点关键表达听标准读音</li></ol>
-    <div id="segs"></div>
-  </div>
+    <div class="dots" id="dots" aria-label="这一段的句子"></div>
+    <p class="note" style="margin:12px 0 0">怎么打分：识别你说出的英文，按“说出的词是否完整”占 70%、“发音清晰度（语音识别的把握）”占 30% 计算。绿色 ≥ 80，黄色 60–79，红色 &lt; 60。打分需要 Chrome、Edge 或 Safari，并允许使用麦克风。</p>
+    <div class="warn" id="nosr" hidden>这个浏览器不支持语音识别，只能录音后自己回放对比。换成 Chrome、Edge 或 Safari 就能打分。</div>
+  </section>
 </div>
-<aside><h2 class="serif" style="font-size:20px;margin:0 0 4px">全部视频</h2><ul class="list" id="list"></ul></aside>
+
+<aside>
+  <section class="card" style="margin-top:0"><h2>片段</h2><div id="segs"></div></section>
+  <section class="card"><h2>全部视频</h2><ul class="list" id="list"></ul></section>
+</aside>
 </main>
 <div class="toast" id="toast"></div>
 <script src="data.js"></script>
+<script src="cues.js"></script>
 <script>
 {
-const V=window.DATA.videos;
+const V=window.DATA.videos,CUES=window.CUES||{};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)};
 const KEY='wk-video-v1';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let vid=null,A=0,B=0,segI=-1,player=null,ready=false,loopOn=true,gap=0,lastPause=0,pausing=false;
+S.sc=S.sc||{};const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let vid=null,segI=0,sents=[],si=0,player=null,ready=false,stopAt=null,onEnd=null,busy=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)$('#nosr').hidden=false;
 
+/* ---------- 选择视频和片段 ---------- */
 function parseHash(){const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^(.+)-(\d+)$/);let id=m?m[1]:h,st=m?+m[2]:null;
   let v=V.find(x=>x.id===id);if(!v){v=V.find(x=>x.id===S.last)||V[0];st=null}return {v,st}}
 function choose(){const {v,st}=parseHash();const changed=!vid||vid.id!==v.id;vid=v;S.last=v.id;save();
-  let i=st==null?0:v.segs.findIndex(s=>s[0]===st);if(i<0)i=0;setSeg(i,false);
-  $('#title').textContent=v.t;$('#meta').textContent=v.ch+' · '+v.len+' · 难度 '+v.lv+' · '+v.acc;$('#why').textContent=v.why;
-  renderList();if(ready){if(changed)player.loadVideoById({videoId:v.id,startSeconds:A});else player.seekTo(A,true)}}
-function setSeg(i,seek){segI=i;const s=vid.segs[i];A=s[0];B=s[1];abText();renderSegs();if(seek&&ready){player.seekTo(A,true);player.playVideo()}}
-function abText(){$('#abtxt').textContent='当前片段 '+mmss(A)+' – '+mmss(B)}
-function renderSegs(){const done=(S.done||{})[vid.id]||[];
-  $('#segs').innerHTML=vid.segs.map((s,i)=>'<div class="seg'+(i===segI?' on':'')+'"><div><button class="btn sm'+(i===segI?' pri':'')+'" data-seg="'+i+'">▶ '+mmss(s[0])+'–'+mmss(s[1])+'</button>'+(done.includes(s[0])?'<div class="done">✓ 练过</div>':'')+'</div><div><div>'+esc(s[2])+'</div><div class="kp">'+s[3].map(k=>'<button data-say="'+esc(k)+'">'+esc(k)+'</button>').join('')+'</div><div class="bar" style="margin:6px 0 0"><button class="btn sm" data-done="'+s[0]+'">'+(done.includes(s[0])?'取消标记':'标记练过')+'</button></div></div></div>').join('')}
+  let i=st==null?0:v.segs.findIndex(s=>s[0]===st);if(i<0)i=0;
+  $('#title').textContent=v.t;$('#meta').textContent=v.ch+' · '+v.len+' · 难度 '+v.lv+' · '+v.acc;
+  renderList();setSeg(i);if(ready&&changed)player.cueVideoById({videoId:v.id,startSeconds:sents[0]?sents[0][0]:v.segs[i][0]})}
+function setSeg(i){segI=i;const s=vid.segs[i];const all=CUES[vid.id]||[];
+  sents=all.filter(c=>c[1]>s[0]+0.5&&c[0]<s[1]-0.5);if(!sents.length)sents=[[s[0],s[1],20]];si=0;renderSegs();renderSent()}
+const scoreOf=(c)=>((S.sc[vid.id]||{})[c[0]]);
+const cls=x=>x==null?'':x>=80?'g':x>=60?'m':'b';
+function renderSent(){const c=sents[si];$('#pos').textContent=(si+1)+' / '+sents.length;$('#span').textContent=mmss(c[0])+'–'+mmss(c[1])+' · 约 '+c[2]+' 个词';
+  $('#dots').innerHTML=sents.map((x,i)=>{const sc=scoreOf(x);return '<button class="'+cls(sc)+(i===si?' on':'')+'" data-si="'+i+'" title="'+(sc==null?'还没练':sc+' 分')+'">'+(i+1)+'</button>'}).join('');
+  const sc=scoreOf(c);$('#result').innerHTML=sc==null?'':ring(sc)+'<div><div>这句上次 '+sc+' 分</div><div class="note">可以再说一遍刷新分数</div></div>';
+  $('#mine').hidden=true}
+function renderSegs(){const sc=S.sc[vid.id]||{};
+  $('#segs').innerHTML=vid.segs.map((s,i)=>{const ss=(CUES[vid.id]||[]).filter(c=>c[1]>s[0]+0.5&&c[0]<s[1]-0.5).map(c=>sc[c[0]]).filter(x=>x!=null);const avg=ss.length?Math.round(ss.reduce((a,b)=>a+b,0)/ss.length):null;
+    return '<div class="seg'+(i===segI?' on':'')+'"><button class="btn sm segbtn" data-seg="'+i+'">▶ '+mmss(s[0])+'–'+mmss(s[1])+'</button>'+(avg!=null?'<span class="avg">平均 '+avg+' 分 · 练了 '+ss.length+' 句</span>':'')+'<div class="lab">'+esc(s[2])+'</div><div class="kp">'+s[3].map(k=>'<button data-say="'+esc(k)+'">'+esc(k)+'</button>').join('')+'</div></div>'}).join('')}
 function renderList(){$('#list').innerHTML=V.map(v=>'<li><a href="#'+v.id+'" class="'+(v.id===vid.id?'on':'')+'"><b>'+esc(v.t)+'</b><small>'+esc(v.lv)+' · '+v.len+' · '+v.segs.length+' 个片段</small></a></li>').join('')}
+const ring=sc=>'<div class="ring" style="--p:'+sc+';--c:'+(sc>=80?'var(--blue)':sc>=60?'#e9a23b':'var(--red)')+'"><b>'+sc+'</b></div>';
 
-window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:vid.id,playerVars:{start:A,rel:0,playsinline:1,cc_load_policy:1,cc_lang_pref:'en'},
-  events:{onReady:()=>{ready=true;player.setPlaybackRate(+$('#rate').value)},onStateChange:e=>{if(e.data===1&&!pausing)lastPause=player.getCurrentTime()}}})};
+/* ---------- 播放器 ---------- */
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:vid.id,playerVars:{start:Math.floor(sents[0][0]),rel:0,playsinline:1,cc_load_policy:1,cc_lang_pref:'en'},
+  events:{onReady:()=>{ready=true;player.setPlaybackRate(+$('#rate').value)}}})};
 const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+setInterval(()=>{if(!ready||stopAt==null||player.getPlayerState()!==1)return;if(player.getCurrentTime()>=stopAt){player.pauseVideo();stopAt=null;const f=onEnd;onEnd=null;f&&f()}},80);
+function playSent(then){if(!ready){toast('视频还在加载');return}stopRec();const c=sents[si];player.seekTo(Math.max(0,c[0]-0.15),true);player.playVideo();stopAt=c[1]+0.2;onEnd=then||null;setState('正在播放第 '+(si+1)+' 句…')}
+const setState=t=>{$('#state').innerHTML=t};
 
-setInterval(()=>{if(!ready||player.getPlayerState()!==1)return;const t=player.getCurrentTime();
-  if(loopOn&&B>A&&(t>=B||t<A-1)){player.seekTo(A,true);lastPause=A;return}
-  if(gap&&t-lastPause>=gap){const played=(t-lastPause)/player.getPlaybackRate();pausing=true;player.pauseVideo();lastPause=t;
-    setTimeout(()=>{pausing=false;if(gap)player.playVideo()},Math.min(12000,played*1000+600))}},200);
+/* ---------- 跟读打分 ---------- */
+let rec=null,mr=null,chunks=[],stream=null,mineURL=null,timer=null;
+function stopRec(){clearTimeout(timer);if(rec){try{rec.stop()}catch(e){}}if(mr&&mr.state==='recording')mr.stop()}
+async function listen(){if(busy){stopRec();return}stopAt=null;onEnd=null;if(ready)player.pauseVideo();
+  const c=sents[si];const dur=(c[1]-c[0])/(ready?player.getPlaybackRate():1);
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){setState('没有麦克风权限。请在浏览器地址栏左侧允许麦克风，再试一次。');$('#auto').checked=false;return}
+  busy=true;$('#say').textContent='说完了';chunks=[];
+  try{mr=new MediaRecorder(stream);mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);mr.onstop=()=>{if(mineURL)URL.revokeObjectURL(mineURL);mineURL=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));const a=$('#mine');a.src=mineURL;a.hidden=false;stream&&stream.getTracks().forEach(t=>t.stop());stream=null};mr.start()}catch(e){mr=null}
+  setState('<span class="recdot"></span>请跟读第 '+(si+1)+' 句…');
+  let heard='',conf=[],done=false;
+  const finish=()=>{if(done)return;done=true;clearTimeout(timer);busy=false;$('#say').textContent='跟读打分';if(mr&&mr.state==='recording')mr.stop();else if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+    if(!SR){setState('录好了，点下面的播放器听听自己的。');return}
+    const words=heard.trim().split(/\s+/).filter(Boolean).length;
+    if(!words){setState('没有听到声音，再试一次。');$('#auto').checked=false;return}
+    const comp=Math.min(1,words/Math.max(1,c[2])),cf=conf.length?conf.reduce((a,b)=>a+b,0)/conf.length:0.7;
+    const sc=Math.round(100*(0.7*comp+0.3*Math.min(1,cf/0.9)));
+    (S.sc[vid.id]=S.sc[vid.id]||{})[c[0]]=sc;save();
+    $('#result').innerHTML=ring(sc)+'<div><div class="heard">'+esc(heard)+'</div><div class="note">说出 '+words+' / 约 '+c[2]+' 个词'+(comp<0.8?'，还漏了一些，再听一遍':'')+'</div></div>';
+    renderSegs();const keep=$('#result').innerHTML;renderSent();$('#result').innerHTML=keep;$('#mine').src=mineURL||'';$('#mine').hidden=!mineURL;
+    setState(sc>=80?'很好！':sc>=60?'不错，再来一遍会更好。':'差一点，先听一遍再说。');
+    if($('#auto').checked){if(si<sents.length-1){setTimeout(()=>{if(!$('#auto').checked)return;si++;renderSent();playSent(listen)},1400)}else{$('#auto').checked=false;setState('这一段练完了。看看哪些句子是红色，回去再练一遍。')}}};
+  if(SR){rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+    rec.onresult=e=>{let fin='',tmp='';conf=[];for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){fin+=' '+r[0].transcript;conf.push(r[0].confidence||0.7)}else tmp+=' '+r[0].transcript}heard=(fin+' '+tmp).trim();setState('<span class="recdot"></span>'+esc(heard||'正在听…'))};
+    rec.onerror=e=>{if(e.error==='not-allowed'){setState('没有麦克风权限。');}else if(e.error==='network'){setState('语音识别连不上服务器（需要能访问 Google）。可以先录音回放对比。')}};
+    rec.onend=()=>{rec=null;finish()};
+    try{rec.start()}catch(e){rec=null}}
+  timer=setTimeout(()=>{if(rec){try{rec.stop()}catch(e){}}else finish()},Math.min(20000,dur*1000*1.6+2500))}
 
-/* 录音 */
-let rec=null,chunks=[],mineURL=null,stream=null;
-$('#rec').onclick=async()=>{if(rec&&rec.state==='recording'){rec.stop();return}
-  try{stream=stream||await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast('没有麦克风权限');return}
-  chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  rec.onstop=()=>{if(mineURL)URL.revokeObjectURL(mineURL);mineURL=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));const a=$('#mine');a.src=mineURL;a.hidden=false;$('#cmp').disabled=false;$('#rec').textContent='重新录音';$('#recst').textContent='';stream.getTracks().forEach(t=>t.stop());stream=null};
-  rec.start();$('#rec').textContent='停止';$('#recst').innerHTML='<span class="recdot"></span> 正在录音';
-  if(ready&&player.getPlayerState()!==1){player.seekTo(A,true);player.playVideo()}};
-$('#cmp').onclick=()=>{if(!ready)return;const wasLoop=loopOn;loopOn=false;player.seekTo(A,true);player.playVideo();
-  const dur=(B-A)/player.getPlaybackRate();setTimeout(()=>{player.pauseVideo();loopOn=wasLoop;$('#mine').currentTime=0;$('#mine').play()},Math.min(dur,60)*1000)};
-
-/* 控制 */
-$('#pp').onclick=()=>{if(!ready)return;player.getPlayerState()===1?player.pauseVideo():player.playVideo()};
-$('#back').onclick=()=>{if(ready){player.seekTo(Math.max(0,player.getCurrentTime()-5),true);lastPause=player.getCurrentTime()}};
+/* ---------- 事件 ---------- */
+$('#hear').onclick=()=>playSent();
+$('#say').onclick=()=>listen();
+$('#prev').onclick=()=>{if(si>0){si--;renderSent();playSent()}};
+$('#next').onclick=()=>{if(si<sents.length-1){si++;renderSent();playSent()}else toast('这是这一段最后一句')};
+$('#auto').onchange=e=>{if(e.target.checked){playSent(listen)}else{stopRec();stopAt=null;onEnd=null;if(ready)player.pauseVideo();setState('已停止自动连续。')}};
 $('#rate').onchange=e=>{if(ready)player.setPlaybackRate(+e.target.value)};
-$('#loop').onclick=e=>{loopOn=!loopOn;e.target.setAttribute('aria-pressed',loopOn)};
-$('#gap').onchange=e=>{gap=+e.target.value;if(ready)lastPause=player.getCurrentTime()};
-$('#setA').onclick=()=>{if(!ready)return;A=Math.floor(player.getCurrentTime());if(B<=A)B=A+15;segI=-1;abText();renderSegs()};
-$('#setB').onclick=()=>{if(!ready)return;B=Math.ceil(player.getCurrentTime());if(B<=A)A=Math.max(0,B-15);segI=-1;abText();renderSegs()};
-document.addEventListener('click',e=>{const s=e.target.closest('[data-seg]');if(s){setSeg(+s.dataset.seg,true);return}
-  const k=e.target.closest('[data-say]');if(k&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(k.dataset.say);u.lang='en-US';u.rate=0.9;speechSynthesis.speak(u);return}
-  const d=e.target.closest('[data-done]');if(d){S.done=S.done||{};const l=S.done[vid.id]=S.done[vid.id]||[];const st=+d.dataset.done;const i=l.indexOf(st);if(i<0){l.push(st);toast('已标记')}else l.splice(i,1);save();renderSegs()}});
-document.addEventListener('keydown',e=>{if(e.target.matches('select,input'))return;if(e.key===' '){e.preventDefault();$('#pp').click()}else if(e.key==='ArrowLeft'){$('#back').click()}});
-addEventListener('hashchange',choose);
+document.addEventListener('click',e=>{const d=e.target.closest('[data-si]');if(d){si=+d.dataset.si;renderSent();playSent();return}
+  const s=e.target.closest('[data-seg]');if(s){$('#auto').checked=false;stopRec();setSeg(+s.dataset.seg);playSent();return}
+  const k=e.target.closest('[data-say]');if(k&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(k.dataset.say);u.lang='en-US';u.rate=0.9;speechSynthesis.speak(u)}});
+document.addEventListener('keydown',e=>{if(e.target.matches('select,input'))return;
+  if(e.key===' '){e.preventDefault();$('#hear').click()}else if(e.key==='ArrowRight'){$('#next').click()}else if(e.key==='ArrowLeft'){$('#prev').click()}else if(e.key==='Enter'){$('#say').click()}});
+addEventListener('hashchange',()=>{$('#auto').checked=false;stopRec();choose()});
 choose();
 }
 </script>
