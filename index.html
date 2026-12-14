@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>视频跟练</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e9ebf1);--mut:light-dark(#5b6272,#9aa2b4);--line:light-dark(#e3e6ed,#272c38);--soft:light-dark(#f3f5f9,#171b24);--red:light-dark(#c1121f,#ff6670);--blue:light-dark(#0b4f8a,#79b6f0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif}
+.en,h1,h2,.serif{font-family:Literata,Georgia,serif}
+a{color:var(--blue)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{border-bottom:1px solid var(--line)}
+.top{max-width:1240px;margin:auto;padding:12px 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.top b{font:700 20px/1.2 Literata,serif}.top span{color:var(--mut);font-size:13px}.top a{margin-left:auto;font-size:14px}
+main{max-width:1240px;margin:auto;padding:16px 16px 80px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px}
+.player{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.player iframe,.player>div{width:100%;height:100%;display:block}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:16px 0 4px}
+.meta{color:var(--mut);font-size:14px;margin:0 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:500;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{min-height:36px;padding:4px 10px;font-size:14px}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn[disabled]{opacity:.5;cursor:default}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.bar label{color:var(--mut);font-size:14px}
+select{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 8px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.panel h2{font-size:18px;margin:0 0 6px}
+.note{font-size:13px;color:var(--mut)}
+.seg{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.seg.on{background:var(--soft);margin:0 -16px;padding:12px 16px;border-radius:8px}
+.seg .t{font:600 15px Literata,serif}
+.seg .done{color:var(--blue);font-size:13px}
+.kp{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.kp button{border:0;background:var(--soft);border-radius:6px;padding:4px 10px;min-height:34px;font:15px Literata,serif;text-align:left}
+.seg.on .kp button{background:var(--bg)}
+.list{list-style:none;padding:0;margin:0}
+.list a{display:block;text-decoration:none;color:var(--ink);padding:12px 0;border-bottom:1px solid var(--line)}
+.list a.on{color:var(--red)}
+.list b{display:block;font:600 15px/1.35 Literata,serif}
+.list small{color:var(--mut)}
+.ab{font:600 15px Literata,serif;color:var(--red)}
+audio{width:100%;height:40px;margin-top:8px}
+.recdot{width:10px;height:10px;border-radius:50%;background:var(--red);display:inline-block;animation:p 1s infinite}
+@keyframes p{50%{opacity:.2}}
+.steps{margin:6px 0;padding-left:20px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+</head>
+<body>
+<header><div class="top"><b>视频跟练</b><span>逐段循环 · 调速 · 自动停顿跟读 · 录音对比</span><a href="https://claude.ai/artifact/KFnQfwatMhF34jhk9edE5T">回到主站</a></div></header>
+<main>
+<div>
+  <div class="player"><div id="yt"></div></div>
+  <h1 id="title"></h1><p class="meta" id="meta"></p><p id="why" style="margin:0"></p>
+  <div class="panel">
+    <h2>播放控制</h2>
+    <div class="bar">
+      <button class="btn pri" id="pp">播放 / 暂停</button>
+      <button class="btn" id="back">后退 5 秒</button>
+      <label for="rate">速度</label><select id="rate"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="0.9">0.9x</option><option value="1" selected>1x</option></select>
+      <button class="btn" id="loop" aria-pressed="true">循环当前片段</button>
+    </div>
+    <div class="bar">
+      <label for="gap">自动停顿跟读</label><select id="gap"><option value="0">关闭</option><option value="4">每 4 秒停一下</option><option value="6">每 6 秒停一下</option><option value="9">每 9 秒停一下</option></select>
+      <span class="note">停顿时间和刚播的一样长，留给你跟着说一遍。</span>
+    </div>
+    <div class="bar">
+      <button class="btn sm" id="setA">从这里开始 (A)</button><button class="btn sm" id="setB">到这里结束 (B)</button>
+      <span class="ab" id="abtxt"></span>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>录音对比</h2>
+    <p class="note" style="margin:0">播放片段时点“开始录音”，跟着视频说；说完点“停止”。再点“原声 + 我的”，先听原声，再听你自己。录音只保存在这个页面，刷新后消失。</p>
+    <div class="bar"><button class="btn red" id="rec">开始录音</button><button class="btn" id="cmp" disabled>原声 + 我的</button><span id="recst" class="note"></span></div>
+    <audio id="mine" controls hidden></audio>
+  </div>
+  <div class="panel">
+    <h2>片段</h2>
+    <ol class="steps"><li>先盲听，抓大意</li><li>打开 YouTube 字幕（播放器右下 CC）</li><li>0.75x + 自动停顿，一句一句跟</li><li>1x 影子跟读，慢半拍跟着说</li><li>录音对比，再点关键表达听标准读音</li></ol>
+    <div id="segs"></div>
+  </div>
+</div>
+<aside><h2 class="serif" style="font-size:20px;margin:0 0 4px">全部视频</h2><ul class="list" id="list"></ul></aside>
+</main>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script>
+{
+const V=window.DATA.videos;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)};
+const KEY='wk-video-v1';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let vid=null,A=0,B=0,segI=-1,player=null,ready=false,loopOn=true,gap=0,lastPause=0,pausing=false;
+
+function parseHash(){const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^(.+)-(\d+)$/);let id=m?m[1]:h,st=m?+m[2]:null;
+  let v=V.find(x=>x.id===id);if(!v){v=V.find(x=>x.id===S.last)||V[0];st=null}return {v,st}}
+function choose(){const {v,st}=parseHash();const changed=!vid||vid.id!==v.id;vid=v;S.last=v.id;save();
+  let i=st==null?0:v.segs.findIndex(s=>s[0]===st);if(i<0)i=0;setSeg(i,false);
+  $('#title').textContent=v.t;$('#meta').textContent=v.ch+' · '+v.len+' · 难度 '+v.lv+' · '+v.acc;$('#why').textContent=v.why;
+  renderList();if(ready){if(changed)player.loadVideoById({videoId:v.id,startSeconds:A});else player.seekTo(A,true)}}
+function setSeg(i,seek){segI=i;const s=vid.segs[i];A=s[0];B=s[1];abText();renderSegs();if(seek&&ready){player.seekTo(A,true);player.playVideo()}}
+function abText(){$('#abtxt').textContent='当前片段 '+mmss(A)+' – '+mmss(B)}
+function renderSegs(){const done=(S.done||{})[vid.id]||[];
+  $('#segs').innerHTML=vid.segs.map((s,i)=>'<div class="seg'+(i===segI?' on':'')+'"><div><button class="btn sm'+(i===segI?' pri':'')+'" data-seg="'+i+'">▶ '+mmss(s[0])+'–'+mmss(s[1])+'</button>'+(done.includes(s[0])?'<div class="done">✓ 练过</div>':'')+'</div><div><div>'+esc(s[2])+'</div><div class="kp">'+s[3].map(k=>'<button data-say="'+esc(k)+'">'+esc(k)+'</button>').join('')+'</div><div class="bar" style="margin:6px 0 0"><button class="btn sm" data-done="'+s[0]+'">'+(done.includes(s[0])?'取消标记':'标记练过')+'</button></div></div></div>').join('')}
+function renderList(){$('#list').innerHTML=V.map(v=>'<li><a href="#'+v.id+'" class="'+(v.id===vid.id?'on':'')+'"><b>'+esc(v.t)+'</b><small>'+esc(v.lv)+' · '+v.len+' · '+v.segs.length+' 个片段</small></a></li>').join('')}
+
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('yt',{videoId:vid.id,playerVars:{start:A,rel:0,playsinline:1,cc_load_policy:1,cc_lang_pref:'en'},
+  events:{onReady:()=>{ready=true;player.setPlaybackRate(+$('#rate').value)},onStateChange:e=>{if(e.data===1&&!pausing)lastPause=player.getCurrentTime()}}})};
+const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+
+setInterval(()=>{if(!ready||player.getPlayerState()!==1)return;const t=player.getCurrentTime();
+  if(loopOn&&B>A&&(t>=B||t<A-1)){player.seekTo(A,true);lastPause=A;return}
+  if(gap&&t-lastPause>=gap){const played=(t-lastPause)/player.getPlaybackRate();pausing=true;player.pauseVideo();lastPause=t;
+    setTimeout(()=>{pausing=false;if(gap)player.playVideo()},Math.min(12000,played*1000+600))}},200);
+
+/* 录音 */
+let rec=null,chunks=[],mineURL=null,stream=null;
+$('#rec').onclick=async()=>{if(rec&&rec.state==='recording'){rec.stop();return}
+  try{stream=stream||await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast('没有麦克风权限');return}
+  chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  rec.onstop=()=>{if(mineURL)URL.revokeObjectURL(mineURL);mineURL=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));const a=$('#mine');a.src=mineURL;a.hidden=false;$('#cmp').disabled=false;$('#rec').textContent='重新录音';$('#recst').textContent='';stream.getTracks().forEach(t=>t.stop());stream=null};
+  rec.start();$('#rec').textContent='停止';$('#recst').innerHTML='<span class="recdot"></span> 正在录音';
+  if(ready&&player.getPlayerState()!==1){player.seekTo(A,true);player.playVideo()}};
+$('#cmp').onclick=()=>{if(!ready)return;const wasLoop=loopOn;loopOn=false;player.seekTo(A,true);player.playVideo();
+  const dur=(B-A)/player.getPlaybackRate();setTimeout(()=>{player.pauseVideo();loopOn=wasLoop;$('#mine').currentTime=0;$('#mine').play()},Math.min(dur,60)*1000)};
+
+/* 控制 */
+$('#pp').onclick=()=>{if(!ready)return;player.getPlayerState()===1?player.pauseVideo():player.playVideo()};
+$('#back').onclick=()=>{if(ready){player.seekTo(Math.max(0,player.getCurrentTime()-5),true);lastPause=player.getCurrentTime()}};
+$('#rate').onchange=e=>{if(ready)player.setPlaybackRate(+e.target.value)};
+$('#loop').onclick=e=>{loopOn=!loopOn;e.target.setAttribute('aria-pressed',loopOn)};
+$('#gap').onchange=e=>{gap=+e.target.value;if(ready)lastPause=player.getCurrentTime()};
+$('#setA').onclick=()=>{if(!ready)return;A=Math.floor(player.getCurrentTime());if(B<=A)B=A+15;segI=-1;abText();renderSegs()};
+$('#setB').onclick=()=>{if(!ready)return;B=Math.ceil(player.getCurrentTime());if(B<=A)A=Math.max(0,B-15);segI=-1;abText();renderSegs()};
+document.addEventListener('click',e=>{const s=e.target.closest('[data-seg]');if(s){setSeg(+s.dataset.seg,true);return}
+  const k=e.target.closest('[data-say]');if(k&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(k.dataset.say);u.lang='en-US';u.rate=0.9;speechSynthesis.speak(u);return}
+  const d=e.target.closest('[data-done]');if(d){S.done=S.done||{};const l=S.done[vid.id]=S.done[vid.id]||[];const st=+d.dataset.done;const i=l.indexOf(st);if(i<0){l.push(st);toast('已标记')}else l.splice(i,1);save();renderSegs()}});
+document.addEventListener('keydown',e=>{if(e.target.matches('select,input'))return;if(e.key===' '){e.preventDefault();$('#pp').click()}else if(e.key==='ArrowLeft'){$('#back').click()}});
+addEventListener('hashchange',choose);
+choose();
+}
+</script>
+</body>
+</html>
