@@ -190,7 +190,7 @@ $('#auto').onchange=e=>{if(e.target.checked){playSent(listen)}else{stopRec();sto
 $('#rate').onchange=e=>{if(ready)player.setPlaybackRate(+e.target.value)};
 document.addEventListener('click',e=>{const d=e.target.closest('[data-si]');if(d){si=+d.dataset.si;renderSent();playSent();return}
   const s=e.target.closest('[data-seg]');if(s){$('#auto').checked=false;stopRec();setSeg(+s.dataset.seg);playSent();return}
-  const k=e.target.closest('[data-say]');if(k&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(k.dataset.say);u.lang='en-US';u.rate=0.9;speechSynthesis.speak(u)}});
+  const k=e.target.closest('[data-say]');if(k&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(k.dataset.say);u.lang='en-US';const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));const uv=vs.find(v=>/Samantha|Google US|Aria|Jenny|Guy|Alex/i.test(v.name))||vs[0];if(uv)u.voice=uv;u.rate=0.9;speechSynthesis.speak(u)}});
 document.addEventListener('keydown',e=>{if(e.target.matches('select,input'))return;
   if(e.key===' '){e.preventDefault();$('#hear').click()}else if(e.key==='ArrowRight'){$('#next').click()}else if(e.key==='ArrowLeft'){$('#prev').click()}else if(e.key==='Enter'){$('#say').click()}});
 addEventListener('hashchange',()=>{$('#auto').checked=false;stopRec();choose()});
